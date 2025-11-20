@@ -1,0 +1,55 @@
+
+<mat-card class="policy-card">
+
+  <mat-card-title class="title">{{ isEdit() ? "Editar póliza" : "Agregar nueva póliza" }}</mat-card-title>
+
+  <form class="policy-form" [formGroup] = "form" (ngSubmit)="onSubmit()">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Modalidad</mat-label>
+      <input type="text" matInput placeholder="Introduce tipo" formControlName="policyType">
+      <mat-icon matSuffix fontSet="material-symbols-outlined">inventory_2</mat-icon>
+
+      @if (formUtils.isInvalidField(form, 'policyType')) {
+        <mat-error>{{ formUtils.getFieldError(form, 'policyType') }}</mat-error>
+      }
+
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Prima</mat-label>
+      <input type="number" matInput min="1" step="0.01" placeholder="100 €" formControlName="premium">
+      <mat-icon matSuffix fontSet="material-symbols-outlined">payments</mat-icon>
+
+      @if (formUtils.isInvalidField(form, 'premium')) {
+        <mat-error>{{ formUtils.getFieldError(form, 'premium') }}</mat-error>
+      }
+
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Código del cliente</mat-label>
+      <input type="number" matInput placeholder="10" formControlName="userId">
+      <mat-icon matSuffix fontSet="material-symbols-outlined">person</mat-icon>
+
+      @if (formUtils.isInvalidField(form, 'userId')) {
+        <mat-error>{{ formUtils.getFieldError(form, 'userId') }}</mat-error>
+      }
+
+    </mat-form-field>
+
+
+    <div class="form-buttons">
+      <button type="submit" mat-raised-button class="btn-save">
+        <mat-icon fontSet="material-symbols-outlined">save</mat-icon>
+        Guardar
+      </button>
+      <button type="button" mat-raised-button class="btn-cancel" [routerLink]="['/dashboard/policies/list']">
+        <mat-icon fontSet="material-symbols-outlined">close</mat-icon>
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+</mat-card>

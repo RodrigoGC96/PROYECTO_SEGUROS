@@ -1,0 +1,55 @@
+.policies-list-card {
+  margin: 2rem;
+  padding: 1rem;
+}
+
+.top-actions {
+  display:flex;
+  justify-content: flex-end;
+  margin-bottom: 1.4rem;
+}
+
+.new-policy-btn {
+  width: 45px;
+  height: 45px;
+}
+
+.new-policy-btn mat-icon {
+  font-size: 25px;
+}
+
+.policies-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.policies-table th {
+  background-color: rgb(94, 0, 0);
+  color: white;
+  text-align: center;
+  padding:0.7rem;
+}
+
+.policies-table td {
+  padding: 0.5rem;
+  border-bottom: 2px solid #271313;
+}
+
+.policies-table tr:hover {
+  background-color:rgb(94, 0, 0, 0.2)
+}
+
+.actions {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.actions button {
+  width: 35px;
+  height: 35px;
+}
+
+.actions button mat-icon {
+  font-size: 20px;
+  line-height: 20px;
+}

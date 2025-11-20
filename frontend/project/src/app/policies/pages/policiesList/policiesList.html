@@ -1,0 +1,83 @@
+<mat-card class="policies-list-card">
+
+  <mat-card-content>
+
+    <!--Botón nueva póliza-->
+    <div class="top-actions">
+      <button
+      mat-icon-button color="primary"
+      class="new-policy-btn"
+      [routerLink]="['/dashboard/policies/form']"
+      >
+        <mat-icon fontSet="material-symbols-outlined">description</mat-icon>
+      </button>
+    </div>
+
+    <!-- TABLA POLIZAS -->
+     <table class="policies-table mat-elevation-z2">
+      <thead>
+        <tr>
+          <th>Nº póliza</th>
+          <th>Modalidad</th>
+          <th>Prima</th>
+          <th>Usuario (codigo)</th>
+          @if(authService.isAdmin()){
+            <th>Acciones</th>
+          }
+
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (policy of getPolicies(); track policy.policyNumber) {
+
+          <tr>
+            <td>{{ policy.policyNumber }}</td>
+            <td>{{ policy.policyType }}</td>
+            <td>{{ policy.premium }}</td>
+            <td>{{ policy.userId }}</td>
+            @if(authService.isAdmin()){ <!-- Solo se visualizarán cuando su rol sea ADMIN-->
+              <td class="actions">
+              <button mat-icon-button color="primary" (click)="editPolicy(policy)">
+                <mat-icon fontSet="material-symbols-outlined">edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="deletePolicy(policy)">
+                <mat-icon fontSet="material-symbols-outlined">delete</mat-icon>
+              </button>
+            </td>
+            }
+
+          </tr>
+
+        }@empty {
+
+           <tr>
+            <td colspan="4" style="text-align:center; color:rgb(1, 13, 24);">No hay pólizas en la Base de datos</td>
+          </tr>
+        }
+
+        <!-- @if (policies().length > 0 ) {
+
+          @for (policy of policies(); track policy.policyNumber) {
+
+            <tr>
+              <td>{{ policy.policyNumber }}</td>
+              <td>{{ policy.policyType }}</td>
+              <td>{{ policy.premium }}</td>
+              <td>{{ policy.userId }}</td>
+            </tr>
+
+          }
+
+        } @else {
+          <tr>
+            <td colspan="4" style="text-align:center; color:rgb(2, 16, 29);">No hay pólizas en la Base de datos</td>
+          </tr>
+        } -->
+
+      </tbody>
+     </table>
+
+  </mat-card-content>
+
+</mat-card>

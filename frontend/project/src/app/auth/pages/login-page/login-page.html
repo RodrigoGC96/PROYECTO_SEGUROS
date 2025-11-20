@@ -1,0 +1,44 @@
+<div class="login-container">
+
+  <button mat-stroked-button color="accent" class="back-button" (click)="loggingOut()">
+    Volver al inicio
+  </button>
+
+  <mat-card class="login-panel">
+
+    <h1 class="title">Bienvenido/a</h1>
+    <p class="subtitle">Accede a tu cuenta</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email">
+        <mat-icon matSuffix fontSet="material-symbols-outlined">mail</mat-icon>
+
+        @if(formUtils.isInvalidField(form, 'email')){
+          <mat-error>{{ formUtils.getFieldError(form, 'email') }}</mat-error>
+        }
+
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-field">
+        <mat-label>Contraseña</mat-label>
+        <input type="password" matInput formControlName="password">
+        <mat-icon matSuffix fontSet="material-symbols-outlined">lock</mat-icon>
+
+        @if(formUtils.isInvalidField(form, 'password')){
+          <mat-error>{{ formUtils.getFieldError(form, 'password') }}</mat-error>
+        }
+
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" class="login-button">
+        Acceder
+      </button>
+
+    </form>
+
+  </mat-card>
+
+</div>

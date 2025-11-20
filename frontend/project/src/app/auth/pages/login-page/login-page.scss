@@ -1,0 +1,90 @@
+.login-container {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(115deg, #330300 0%, #3b0000 40%, #680000 70%, #920000 100%);
+}
+
+.login-panel {
+  width: 400px;
+  padding: 40px 30px;
+  border-radius: 16px;
+  background: rgba(255, 237, 237, 0.342);
+  backdrop-filter: blur(12px);
+  box-shadow: 5px 20px 40px rgba(255, 251, 251, 0.3);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.title {
+  text-align: center;
+  text-shadow: 3px 10px 20px rgba(0,0,0,0.3);
+  color: white;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.subtitle {
+  text-align: center;
+  color: rgba(255,255,255, 0.8);
+  text-shadow: 3px 10px 20px rgba(0,0,0,0.3);
+}
+
+.form-field {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.form-field:hover {
+  transform: translateY(-3px);
+}
+
+mat-label {
+  color: white !important;
+}
+
+mat-icon {
+  color: #fff;
+}
+
+mat-error {
+  color: red;
+  text-shadow: 1px 5px 5px rgba(255, 255, 255, 0.185);
+}
+
+.login-button {
+  width: 100%;
+  height: 50px;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  transition: 0.3s ease;
+  color: white !important;
+  background-color: #360e0c7e !important;
+}
+
+.login-button:hover {
+  background-color: #4d0f04 !important;
+  transform: translateY(-3px);
+  box-shadow: 4px 10px 20px rgba(0,0,0,0.2);
+}
+
+
+// Botón de inicio
+.back-button {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  color: white !important;
+  border-color: rgba(255,255,255,0.5) !important;
+}
+
+.back-button:hover {
+  border-color:white !important;
+  background-color: rgba(255,255,255, 0.1);
+}

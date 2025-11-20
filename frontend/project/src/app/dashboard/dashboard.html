@@ -1,0 +1,49 @@
+<mat-sidenav-container class="dashboard-container">
+
+  <!-- Menú lateral-->
+  <mat-sidenav mode="side" opened class="sidenav">
+    <div class="logo">
+      <h2>Rodrigo García Carreño</h2>
+      <p>En este dashboard podrás elegir la acción a realizar para usuarios y pólizas</p>
+    </div>
+
+
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard/users" routerLinkActive="active">
+        <mat-icon fontSet="material-symbols-outlined">people</mat-icon>
+        <span>Users</span>
+      </a>
+
+      <a mat-list-item routerLink="/dashboard/policies" routerLinkActive="active">
+        <mat-icon fontSet="material-symbols-outlined">description</mat-icon>
+        <span>Policies</span>
+      </a>
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <!-- CXontenido principal-->
+   <mat-sidenav-content class="main-content">
+    <mat-toolbar color="primary" class="toolbar">
+
+      <span>Gestión de Usuarios y Pólizas</span>
+
+      <!-- Espaciador para empujar el botón a la derecha -->
+      <span class="flex-spacer"></span>
+
+      <button mat-icon-button matTooltip="Cerrar sesión" (click)="logout()">
+        <mat-icon fontSet="material-symbols-outlined">logout</mat-icon>
+      </button>
+
+    </mat-toolbar>
+
+    <div class="content-body">
+      <!-- Aquí se deben cargar las vistas de Users y Policies-->
+      <router-outlet></router-outlet>
+
+    </div>
+
+   </mat-sidenav-content>
+
+</mat-sidenav-container>

@@ -1,0 +1,67 @@
+<mat-card class="users-list-card">
+
+
+  <mat-card-content>
+    <!-- Botón nuevo usuario. Solo se visualiza si el usuario tiene rol ADMIN-->
+    @if(authService.isAdmin()){
+      <div class="top-actions">
+        <button
+        mat-raised-button color="primary"
+        [routerLink]= "['/dashboard/users/form']"
+        >
+          <mat-icon fontSet="material-symbols-outlined">person_add</mat-icon>
+        </button>
+      </div>
+    }
+
+
+    <table class="users-table mat-elevation-z2">
+      <thead>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellidos</th>
+        <th>Email</th>
+        <th>Fecha de creación</th>
+        <th>Última conexión</th>
+        @if(authService.isAdmin()){
+          <th>Acciones</th>
+        }
+      </thead>
+
+      <tbody>
+        @if (users.length > 0){
+          <!--Si hay usuarios, se realiza el for praa mostrar filas-->
+          @for (user of users; track user.userId) {
+            <tr>
+              <td>{{user.userId }}</td>
+              <td>{{ user.firstName }}</td>
+              <td>{{ user.lastName }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.createdAt | date:'dd/MM/yyy'}}</td>
+              <td>{{ user.lastAccess || 'Nunca' }}</td>
+              <!-- Los botones para editar y eliminar solo se visualizan si el usuario tiene rol ADMIN-->
+               @if(authService.isAdmin()){
+                  <td class="actions">
+                  <button mat-icon-button color="primary" (click)="editUser(user)">
+                    <mat-icon fontSet="material-symbols-outlined">edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn" (click)="deleteUser(user)">
+                    <mat-icon fontSet="material-symbols-outlined">delete</mat-icon>
+                  </button>
+                </td>
+               }
+
+            </tr>
+          }
+
+        }@else {
+          <!-- Si no hay users, mostramos mensaje-->
+            <tr><td colspan="7" style="text-align: center; color: #747171;">No hay clientes registrados</td></tr>
+        }
+
+      </tbody>
+    </table>
+
+  </mat-card-content>
+
+</mat-card>

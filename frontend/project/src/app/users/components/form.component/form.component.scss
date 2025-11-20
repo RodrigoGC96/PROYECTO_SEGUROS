@@ -1,0 +1,47 @@
+.user-form-card {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: linear-gradient(100deg, #f0eeee, #dce5ee);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  transition: all 0.3s ease-in-out
+}
+
+.user-form-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(14, 41, 1, 0.2);
+}
+
+mat-card-title {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+button mat-icon {
+  margin-right: 0.4rem;
+}
+
+button:hover{
+  background-color: rgba(20, 43, 10, 0.322);
+}
+
