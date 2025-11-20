@@ -1,0 +1,362 @@
+#Creación Open API con operaciones de alta / baja / modificación / consulta de usuarios y pólizas
+
+# versión de Open API
+openapi: 3.0.4
+
+#Información general de la API
+info:
+  title: API REST para Users y Policies
+  description: | 
+    Definición del API REST para realizar operaciones CRUD para Users (usuarios) y Policies (pólizas)
+      'GET' - Listar usuarios y pólizas almacenados en la Base de Datos
+      'POST' - Crear nuevas instancias de usuarios y pólizas y almacenarlas en la Base de Datos
+      'PUT' - Actualizar instancias de usuarios y pólizas almacenadas en la Base de Datos
+      'DELETE' - Eliminar instancias de usuarios y pólizas de la Base de Datos
+  contact:
+    name: Rodrigo García Carreño
+    email: rgcarreno@minsait.com
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api
+    description: Servidor de desarollo
+
+# tags que agruparán los endpoints en "users" y "policies"
+tags:
+  - name: users
+    description: Agrupa todas las acciones CRUD para los usuarios que son clientes de la Compañía Aseguradora
+    externalDocs:
+      description: Más información
+      url: http://info.insurance-users.com
+  - name: policies
+    description: Agrupa todas la acciones CRUD para las pólizas de la Compañia Aseguradora
+    externalDocs:
+      description: Más información
+      url: http://info.insurance-policies.com
+    
+#Definición de endpoints
+paths:
+  #Path para obtener todos los usuarios (GET) y crear nuevo usuario (POST)
+  /users:
+    get:
+      tags:
+      - users
+      summary: Provee una lista de usuarios que son clientes de la Compañía Aseguradora
+      parameters:
+        - $ref: "#/components/parameters/OrderBy"
+      #Respuesta del endpoint
+      responses:
+        200:
+          description: Usuarios encontrados en la Base de Datos
+          content:
+            application/json:
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/User'
+        400:
+          description: Bad Request
+
+    post:
+      tags:
+        - users
+      summary: Crear un nuevo usuario cliente de la Compañía Aseguradora
+      requestBody:
+        description: Usuario que será registrado
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+      responses:
+        201:
+          description: Usuario creado correctamente
+          content: 
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          headers:
+            Location:
+              description: URI users
+              schema:
+                type: string
+                example: /users/c45f-5f32-f34d-d25f
+        400:
+          description: Bad Request
+
+  #Path que a través del user_id recupera un usuario (GET), lo actualiza (PUT) o lo elimina (DELETE)
+
+  /users/{user_id}:
+    parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+
+    get:
+      tags:
+        - users
+      summary: Obtiene información de un usuario en específico a través de su user_id
+      responses:
+        200:
+          description: Usuario encontrado en la Base de Datos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        404:
+          description: Usuario no encontrado
+    
+    put:
+      tags:
+        - users
+      summary: Actualiza la información de un usuario a través de su user_id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+      responses:
+        200:
+          description: Usuario actualizado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        400:
+          description: Bad Request
+        404:
+          description: Usuario no encontrado
+
+    delete: 
+      tags:
+        - users
+      summary: Elimina un usuario de la base de datos
+      responses:
+        204:
+          description: Usuario eliminado correctamente
+        
+
+  /policies:
+    get:
+      tags:
+        - policies
+      summary: Provee una lista de pólizas de seguro que tiene la Compañía Aseguradora
+      parameters:
+       - $ref: "#/components/parameters/OrderBy"
+      responses:
+        200:
+          description: Polizas encontradas en la Base de Datos
+          content:
+            application/json:
+              schema:
+                type: array
+                items: 
+                  $ref: '#/components/schemas/Policy'
+        400:
+          description: Bad Request
+
+    post:
+        tags:
+          - policies
+        summary: Crear una nueva póliza de seguros para la Compañía Aseguradora
+        requestBody:
+          description: Póliza que será registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyRequest'
+        responses:
+          201:
+            description: Póliza creada correctamente
+            content: 
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/Policy'
+            headers:
+              Location:
+                description: URI policies
+                schema:
+                  type: string
+                  example: /policies/c45f-5f32-f34d-d25f
+          400:
+            description: Bad Request
+  
+  #Path que a través del policy_number recupera una póliza (GET), la actualiza (PUT) o la elimina (DELETE)
+
+  /policies/{policy_number}:
+    parameters:
+        - name: policy_number
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+
+    get:
+      tags:
+        - policies
+      summary: Obtiene información de una póliza en específico a través de su número
+      responses:
+        200:
+          description: Póliza encontrada en la Base de Datos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+        404:
+          description: Póliza no encontrada
+
+    put:
+      tags:
+        - policies
+      summary: Actualiza la información de una póliza  a través de su policy_number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyRequest'
+      responses:
+        200:
+          description: Póliza actualizada correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+        400:
+          description: Bad Request
+        404:
+          description: Póliza no encontrada
+
+    delete: 
+      tags:
+        - policies
+      summary: Elimina una póliza de la base de datos
+      responses:
+        204:
+          description: Póliza eliminada correctamente
+
+# Componentes
+
+components:
+
+  #Schemas
+  schemas:
+
+    #Usuarios
+    User:
+      type: object
+      properties:
+        user_id:
+          type: integer
+          format: int32
+          example: 1
+          readOnly: true
+        first_name:
+          type: string
+          example: Rodrigo
+        last_name:
+          type: string
+          example: Garcia
+        email:
+          type: string
+          description: Email del usuario
+          example: rgcarreno@minsait.com
+        created_at:
+          type: string
+          format: date-time
+          description: Fecha en la que fue creado el usuario
+        last_access:
+          type: string
+          format: date-time
+          description: Fecha de último acceso al sistema
+      required:
+        - user_id
+        - first_name
+        - last_name
+        - email
+        - created_at
+
+    #Similar al esquema User pero sin el user_id ni created_at (esos valores los añade la Base de Datos de forma automática) Para PUT y POST
+    UserRequest:
+      type: object
+      properties:
+        first_name:
+          type: string
+          example: Rodrigo
+        last_name:
+          type: string
+          example: Garcia
+        email:
+          type: string
+          format: email
+          minLength: 5
+          description: Email del usuario
+          example: rgcarreno@minsait.com
+        user_password:
+          type: string
+          description: password del usuario
+          writeOnly: true
+      required:
+        - first_name
+        - last_name
+        - email
+        - user_password
+
+    #Polizas
+    Policy:
+      type: object
+      properties:
+        policy_number:
+          type: integer
+          format: int32
+          example: 1
+          readOnly: true
+        policy_type:
+          type: string
+          example: DECESOS
+        premium:
+          type: number
+          format: double
+          example: 56.29
+          minimum: 0
+          #Muestra el objeto user asociado
+        user:
+          $ref: '#/components/schemas/User'
+      required:
+        - policy_number
+        - policy_type
+        - premium
+        - user
+
+    #Similar a la anterior, pero sin policy_number (PUT y POST)
+    PolicyRequest:
+      type: object
+      properties:
+        policy_type:
+          description: Modalidad de póliza (COCHE, HOGAR, VIDA, DECESOS)
+          type: string
+          example: COCHE
+        premium: 
+          description: Prima que paga por la póliza
+          type: number
+          format: double
+          example: 56.78
+        # Almacena el id del usuario
+        user_id:
+          type: integer
+          example: 1
+
+  #Parámetros
+  parameters:
+    OrderBy:
+      in: query
+      name: orderBy
+      description: Permite ordenar las listas de forma ascendente o descendente
+      schema:
+        type: string
+        enum: [ASC, DESC]
+      example: ASC
